@@ -1,0 +1,114 @@
+Complete Guide: Setting Up an Express & MongoDB Backend
+If you're starting a new project and want to build a backend similar to what we did for Story Verse, follow this step-by-step documentation.
+
+Phase 1: Initialize Project & Install Packages
+If you are starting a completely blank project, navigate into your directory in the terminal and run:
+
+bash
+npm init -y
+Then, you need to install the essential packages that will power your backend:
+
+bash
+npm install express mongoose cors dotenv bcrypt jsonwebtoken
+What each package does:
+
+express: The core web framework that creates our server and handles API routes (GET, POST, etc.).
+mongoose: The ODM (Object Data Modeling) library used to connect to and interact with your MongoDB database easily.
+cors: Cross-Origin Resource Sharing middleware. It allows your frontend files to communicate with your backend without browser security errors.
+dotenv: Automatically loads environment variables (like secret passwords or database connection strings) from a .env file.
+bcrypt: Helps hash and salt passwords securely so they aren't stored as plain text.
+jsonwebtoken: Used to generate and verify secure login tokens.
+Phase 2: Setup the Environment Variables
+Create a file named literally .env in the root of your project. This file is critical for storing configuration details securely:
+
+Phase 3: Build the Server Initialization File (server.js)
+This file is the "brain" of the backend. It brings everything together.
+
+javascript
+// server.js
+require('dotenv').config(); // Load the .env variables
+const express = require('express');
+const mongoose = require('mongoose');
+const cors = require('cors');
+const app = express();
+// 1. Setup Middleware
+app.use(cors()); // Allow frontend connections
+app.use(express.json()); // Allow server to parse incoming JSON data (like registration forms)
+// 2. Connect to MongoDB using Mongoose
+mongoose.connect(process.env.MONGODB_URI)
+  .then(() => console.log('MongoDB successfully connected!'))
+  .catch((err) => console.error('MongoDB connection error:', err));
+// 3. (Optional) Start your routes here later...
+// app.use('/api/users', require('./routes/users'));
+// 4. Boot up the server
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
+});
+Phase 4: Create Database Models
+Mongoose enables you to define the structured "Schema" of what your database will look like. Create a folder called models/ and inside it, create your models (e.g., User.js).
+
+javascript
+// models/User.js
+const mongoose = require('mongoose');
+const UserSchema = new mongoose.Schema({
+  username: {
+    type: String, // String data
+    required: true, // Cannot be empty
+    unique: true  // No two users can have the same username
+  },
+  password: {
+    type: String,
+    required: true
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now // Automatically generate timestamps
+  }
+});
+// Export it so we can use it in our routes!
+module.exports = mongoose.model('User', UserSchema);
+Phase 5: Create API Routes
+Routes handle what happens when someone makes a request to your API. Create a folder called routes/ and create files like auth.js inside.
+
+Here is an example setup showing how passwords are encrypted:
+
+javascript
+// routes/auth.js
+const express = require('express');
+const bcrypt = require('bcrypt'); // To encrypt passwords
+const User = require('../models/User'); // Import the schema we just made
+const router = express.Router();
+router.post('/register', async (req, res) => {
+  try {
+    const { username, password } = req.body;
+    // 1. Check if user already exists
+    let existingUser = await User.findOne({ username });
+    if (existingUser) return res.status(400).json({ message: 'User already exists' });
+    // 2. Encrypt the password!
+    const hashedPassword = await bcrypt.hash(password, 10);
+    // 3. Save new user to the database
+    const newUser = new User({ username, password: hashedPassword });
+    await newUser.save();
+    res.status(201).json({ message: 'Success!' });
+  } catch (error) {
+    res.status(500).json({ message: 'Server crashed!' });
+  }
+});
+module.exports = router;
+Once your router is made, you bind it to the main server.js file:
+
+javascript
+const authRoutes = require('./routes/auth');
+app.use('/api/auth', authRoutes);
+Phase 6: Run It!
+Finally, run the backend from your terminal using:
+
+bash
+node server.js
+The console should output:
+
+text
+Server is running on port 3000
+MongoDB successfully connected!
+Your entirely custom REST API backend is now live. You can test it by firing API requests to it via the browser or making fetch() requests from index.html identically to what we did for explore.html.
