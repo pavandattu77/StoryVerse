@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style/style.css">
+  <title>Story Verse - Read Story</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #f9f9f9;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #343a40;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 1rem;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .story-meta {
+      color: #777;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .story-title {
+      margin-top: 0;
+    }
+
+    .story-content {
+      margin-top: 2rem;
+    }
+
+    .interactions {
+      margin-top: 2rem;
+      border-top: 1px solid #ddd;
+      padding-top: 1rem;
+    }
+
+    .interactions button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      margin-right: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .comments {
+      margin-top: 2rem;
+    }
+
+    .comment {
+      background: #f1f1f1;
+      padding: 0.8rem;
+      margin-bottom: 0.5rem;
+      border-radius: 6px;
+    }
+
+    .footer,
+.footer a {
+    background: #343a40;
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.footer p {
+  margin-bottom: 1.5rem;
+  padding-left: 50px;
+}
+
+.footer .footer-cols {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 2rem;
+  padding-left: 50px;
+}
+
+.footer li {
+  line-height: 1.9;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Story Verse</h1>
+    <nav>
+        <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="explore.html">Explore</a>
+      <a href="write.html">Write</a>
+      <a href="community.html">Community</a>
+     
+    </nav>
+  </header>
+
+  <main>
+    <h2 class="story-title">Garden of Glass</h2>
+    <div class="story-meta">By Jane Doe • Fantasy • 5 min read</div>
+
+    <div class="story-content">
+        <p>In a Victorian-era village where all plants have died, a mysterious automaton arrives carrying a single seed. The mechanical gardener tends to it with strange rituals, while the villagers watch and wonder what will grow.</p>
+    </div>
+
+    <div class="interactions">
+      <button>❤️ Like</button>
+      <button>💬 Comment</button>
+      <button>🔖 Save</button>
+    </div>
+
+    <section class="comments">
+      <h3>Comments</h3>
+      <div class="comment">
+        <strong>Alice:</strong> Beautiful opening! The atmosphere is so vivid.
+      </div>
+      <div class="comment">
+        <strong>Mark:</strong> Love the mystery. Can’t wait to read more!
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-cols">
+      <ul>
+        <li>FAQ</li>
+        <li>Privacy</li>
+        <li>Speed Test</li>
+      </ul>
+      <ul>
+        <li>Help Center</li>
+        <li>Jobs</li>
+        <li>Legal Notices</li>
+      </ul>
+      <ul>
+        <li>Account</li>
+        <li>Ways to Watch</li>
+        <li>Corporate Information</li>
+      </ul>
+      <ul>
+        <li>Media Centre</li>
+        <li>Terms of Use</li>
+        <li>Contact Use</li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

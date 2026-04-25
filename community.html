@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style/style.css">
+  <title>Story Verse - Community</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-image: url('img/background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    /* Black and white effect only on the background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: inherit;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      filter: grayscale(100%);
+      z-index: -2;
+    }
+
+    /* Dark overlay for better readability */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: -1;
+    }
+
+    header {
+      background-color: #343a40;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 1rem;
+      text-decoration: none;
+    }
+
+    main {
+      padding: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative; /* Ensures content stays above the overlay */
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #fff;
+    }
+
+    main p {
+      color: #eee;
+    }
+
+    .community-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .community-card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+
+    .community-card:hover {
+      transform: scale(1.02);
+    }
+
+    .community-card h3 {
+      margin-top: 0;
+    }
+
+    .community-card p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    .community-card a {
+      display: inline-block;
+      margin-top: 1rem;
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .footer,
+    .footer a {
+      background: #343a40;
+      color: #999;
+      font-size: 0.9rem;
+    }
+
+    .footer p {
+      margin-bottom: 1.5rem;
+      padding-left: 50px;
+    }
+
+    .footer .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-gap: 2rem;
+      padding-left: 50px;
+    }
+
+    .footer li {
+      line-height: 1.9;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Story Verse</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="explore.html">Explore</a>
+      <a href="write.html">Write</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Join a Community</h2>
+    <p>Find groups that match your storytelling passion or create your own!</p>
+
+    <div class="community-list" id="communityListContainer">
+      <!-- Communities will be loaded here dynamically -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-cols">
+      <ul>
+        <li>FAQ</li>
+        <li>Privacy</li>
+        <li>Speed Test</li>
+      </ul>
+      <ul>
+        <li>Help Center</li>
+        <li>Jobs</li>
+        <li>Legal Notices</li>
+      </ul>
+      <ul>
+        <li>Account</li>
+        <li>Ways to Watch</li>
+        <li>Corporate Information</li>
+      </ul>
+      <ul>
+        <li>Media Centre</li>
+        <li>Terms of Use</li>
+        <li>Contact Use</li>
+      </ul>
+    </div>
+  </footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const response = await fetch('/api/communities');
+        const communities = await response.json();
+        const container = document.getElementById('communityListContainer');
+        container.innerHTML = '';
+        
+        communities.forEach(community => {
+          const card = document.createElement('div');
+          card.className = 'community-card';
+          card.innerHTML = `
+            <h3>${community.name}</h3>
+            <p>${community.description}</p>
+            <a href="#">Visit Group</a>
+          `;
+          container.appendChild(card);
+        });
+      } catch (error) {
+        console.error('Error fetching communities:', error);
+      }
+    });
+  </script>
+</body>
+</html>

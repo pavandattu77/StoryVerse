@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Story Verse - Where Stories Come Alive">
+  <meta name="keywords" content="Story Verse, Stories, Books">
+  <meta name="author" content="Empty-Hacker">
+  
+  <title>Story Verse Connect and Write Stories</title>
+  <link href="style.css" rel="stylesheet" type="text/css" />
+  
+  <style>
+    
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden; 
+    }
+
+   
+    .chat-button {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 50px;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    
+    .hero, .style_cards, .footer {
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="navbar_st">
+        <img src="images/logo.png" alt="St Logo" class="st_logo" />
+      </div>
+      <div class="navbar_nav_items">
+        <div class="nav_item">
+          
+        </div>
+        <div class="nav_item">
+          
+          <button class="sign_in_button" onclick="window.location.href='explore.html'">Explore</button>
+        </div>
+        <div class="nav_item">
+          <button class="sign_in_button" onclick="window.location.href='login.html'">Sign In</button>
+
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero_bg_img_cont">
+        <img src="images/Story_bg.jpg" class="hero_bg_img" />
+      </div>
+      <div class="hero_bg_overlay"></div>
+      <div class="hero_card">
+        <h1 class="hero_title">
+          Where Stories Come Alive <br> 
+        </h1>
+        <h2 class="hero_subtitle">Join today. Cancel anytime.</h2>
+        <p class="hero_desc">
+          <nobr>Ready to READ? Enter your email to create.</nobr>
+          <br><br>
+          <nobr><input type="email" placeholder="Email Address" class="email">&nbsp;&nbsp;<button
+              class="get_started">Get
+              Started ></button></nobr>
+        </p>
+      </div>
+    </section>
+    <br><br>
+    <h1>Trending Books</h1>
+    <br> <br> 
+     <style>
+      .huge-padding {
+        padding: 100px; 
+      }
+    </style>
+    
+    <div class="huge-padding">
+      
+  
+    
+    <section class="style_cards">
+      <a href="#">
+          <div class="card">
+              <div class="wrapper">
+                 
+                  <img src="dark_rider-cover.jpg" class="cover-image" style="height: 150px; width: 100px;" />
+              </div>
+              
+              <img src="dark_rider-title.png" class="title" style="height: 50px; width: auto;" />
+             
+              <img src="dark_rider-character.webp" class="character" style="height: 150px; width: 100px;" />
+          </div>
+      </a>
+    </div>
+      <a href="#">
+          <div class="card">
+              <div class="wrapper">
+                  
+                  <img src="force_mage-cover.jpg" class="cover-image" style="height: 150px; width: 100px;" />
+              </div>
+              
+              <img src="force_mage-title.png" class="title" style="height: 50px; width: auto;" />
+              
+              <img src="force_mage-character.webp" class="character" style="height: 150px; width: 100px;" />
+          </div>
+      </a>
+  </section>
+  <div class="huge-padding"></div>
+  <section>
+    <style>
+      .card {
+        transition: 0.5s ease;
+        cursor: pointer;
+        position: relative; 
+      }
+  
+      .container {
+        display: flex;
+        gap: 10px;
+      }
+  
+      .container:hover > .card:not(:hover) {
+        opacity: 0.3; 
+      }
+  
+      .card:hover {
+        transform: scale(1.1); 
+        z-index: 1; 
+      }
+  
+      img {
+        width: 200px; 
+        height: 150px; 
+        object-fit: cover; 
+      }
+    </style>
+  <h1>Popular Books</h1><br><br>
+    <div class="container">
+      <div class="card"><img src="iop.png" alt="Image 1" style="height: 250px; width: 200px;"></div>
+      <div class="card"><img src="iop1.png" alt="Image 1" style="height: 250px; width: 200px;"></div>
+      <div class="card"><img src="iop2.PNG" alt="Image 2" style="height: 250px; width: 200px;"></div>
+      <div class="card"><img src="iop3.PNG" alt="Image 3" style="height: 250px; width: 200px;"></div>
+      <div class="card"><img src="iop4.PNG" alt="Image 4" style="height: 250px; width: 200px;"></div>
+      <div class="card"><img src="iop5.PNG" alt="Image 4" style="height: 250px; width: 200px;"></div>
+      <div class="card"><img src="iop6.PNG" alt="Image 4" style="height: 250px; width: 200px;"></div>
+      <div class="card"><img src="iop7.PNG" alt="Image 4" style="height: 250px; width: 200px;"></div>
+    </div>
+  </section>
+  
+
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-cols">
+      <ul>
+        <li>FAQ</li>
+        <li>Privacy</li>
+        <li>Speed Test</li>
+      </ul>
+      <ul>
+        <li>Help Center</li>
+        <li>Jobs</li>
+        <li>Legal Notices</li>
+      </ul>
+      <ul>
+        <li>Account</li>
+        <li>Ways to Watch</li>
+        <li>Corporate Information</li>
+      </ul>
+      <ul>
+        <li>Media Centre</li>
+        <li>Terms of Use</li>
+        <li>Contact Use</li>
+      </ul>
+    </div>
+  </footer>
+
+  <a href="file:///C:/Users/pavan/OneDrive/Documents/IOP/Story%20Verse/chat-app-main/public/index.html">
+    <button class="chat-button">Chat</button>
+  </a>
+  
+
+</body>
+
+</html>

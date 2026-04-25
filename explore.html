@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style/style.css">
+  <title>Story Verse - Explore Stories</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-image: url('img/background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    /* Black and white effect only on the background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: inherit;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      filter: grayscale(100%) brightness(0.7);
+      z-index: -2;
+    }
+
+    /* Dark overlay for better readability */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: -1;
+    }
+
+    header {
+      background-color: rgba(52, 58, 64, 0.95);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-weight: 600;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 1.5rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #4dabf7;
+    }
+
+    main {
+      padding: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .search-bar {
+      margin-bottom: 2rem;
+      display: flex;
+      gap: 1rem;
+      max-width: 800px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 0.8rem 1rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .search-bar select {
+      padding: 0.8rem 1rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      min-width: 180px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .story-card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-top: 4px solid #4dabf7;
+    }
+
+    .story-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .story-card h3 {
+      margin: 0 0 0.5rem 0;
+      color: #2b2d42;
+      font-size: 1.25rem;
+    }
+
+    .story-card p {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .story-card a {
+      display: inline-block;
+      margin-top: 0.5rem;
+      color: #1971c2;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .story-card a:hover {
+      color: #1864ab;
+      text-decoration: underline;
+    }
+
+    .footer {
+      background: rgba(52, 58, 64, 0.95);
+      color: #999;
+      font-size: 0.9rem;
+      padding: 2rem 0;
+      backdrop-filter: blur(5px);
+      margin-top: 2rem;
+    }
+
+    .footer a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer a:hover {
+      color: white;
+    }
+
+    .footer p {
+      margin-bottom: 1.5rem;
+      padding-left: 50px;
+      color: #aaa;
+    }
+
+    .footer .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-gap: 2rem;
+      padding-left: 50px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer li {
+      line-height: 1.9;
+      list-style: none;
+    }
+
+    @media (max-width: 768px) {
+      .search-bar {
+        flex-direction: column;
+      }
+      
+      .footer .footer-cols {
+        grid-template-columns: repeat(2, 1fr);
+        padding-left: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Story Verse</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="write.html">Write</a>
+      <a href="community.html">Community</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="search-bar">
+      <input type="text" placeholder="Search stories, authors, or tags...">
+      <select>
+        <option value="">Sort by</option>
+        <option value="latest">Latest</option>
+        <option value="popular">Most Popular</option>
+        <option value="top-rated">Top Rated</option>
+      </select>
+    </section>
+
+    <section class="story-grid" id="storyGrid">
+      <!-- Stories will be loaded here dynamically -->
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-cols">
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Speed Test</a></li>
+      </ul>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Jobs</a></li>
+        <li><a href="#">Legal Notices</a></li>
+      </ul>
+      <ul>
+        <li><a href="#">Account</a></li>
+        <li><a href="#">Ways to Watch</a></li>
+        <li><a href="#">Corporate Information</a></li>
+      </ul>
+      <ul>
+        <li><a href="#">Media Centre</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const response = await fetch('/api/stories');
+        const stories = await response.json();
+        const grid = document.getElementById('storyGrid');
+        grid.innerHTML = '';
+        
+        stories.forEach(story => {
+          const card = document.createElement('div');
+          card.className = 'story-card';
+          card.innerHTML = `
+            <h3>${story.title}</h3>
+            <p>${story.description}</p>
+            <a href="story.html?id=${story._id}">Read More →</a>
+          `;
+          grid.appendChild(card);
+        });
+      } catch (error) {
+        console.error('Error fetching stories:', error);
+      }
+    });
+  </script>
+</body>
+</html>
